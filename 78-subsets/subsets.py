@@ -3,14 +3,12 @@ class Solution:
         res = []
 
         def backtrack(ind,curr=[]):
-            if ind >= len(nums):
-                res.append(curr.copy())
-                return
+            res.append(curr.copy())
 
-            curr.append(nums[ind])
-            backtrack(ind+1,curr)
-            curr.pop()
-            backtrack(ind+1,curr)
+            for i in range(ind,len(nums)):
+                curr.append(nums[i])
+                backtrack(i+1,curr)
+                curr.pop()
         
         backtrack(0)
         return res
